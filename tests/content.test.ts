@@ -14,6 +14,10 @@ test("formatDate does not shift the day west of UTC", () => {
   assert.equal(formatDate("2024-09-01"), "Sep 1, 2024");
 });
 
+test("formatDate shows month and year only for YYYY-MM dates", () => {
+  assert.equal(formatDate("2024-08"), "Aug 2024");
+});
+
 test("formatMonthYear handles YYYY-MM and YYYY-MM-DD", () => {
   assert.equal(formatMonthYear("2024-09"), "Sep 2024");
   assert.equal(formatMonthYear("2024-09-01"), "Sep 2024");

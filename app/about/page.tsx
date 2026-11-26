@@ -11,6 +11,11 @@ import RefLink from "../components/shared/RefLink";
 export const metadata: Metadata = {
   title: `About | ${site.name}`,
   description: "Learn more about my skills, experience and technical background",
+  openGraph: {
+    title: `About | ${site.name}`,
+    url: "/about",
+    images: site.ogImage,
+  },
 };
 
 export default function About() {

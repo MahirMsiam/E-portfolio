@@ -12,6 +12,11 @@ import { Slide } from "../animation/Slide";
 export const metadata: Metadata = {
   title: `Certifications | ${site.name}`,
   description: `Certifications and credentials earned by ${site.name}`,
+  openGraph: {
+    title: `Certifications | ${site.name}`,
+    url: "/certifications",
+    images: site.ogImage,
+  },
 };
 
 // Same card classes as the Projects grid.

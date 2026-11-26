@@ -32,6 +32,7 @@ export function generateMetadata({ params }: Props): Metadata {
       images: project.coverImage?.image ?? fallbackImage,
       title: project.name,
       description: project.tagline,
+      url: `/projects/${project.slug}`,
     },
   };
 }

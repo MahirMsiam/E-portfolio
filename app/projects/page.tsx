@@ -10,6 +10,11 @@ import PageHeading from "../components/shared/PageHeading";
 export const metadata: Metadata = {
   title: `Projects | ${site.name}`,
   description: `Explore projects built by ${site.name}`,
+  openGraph: {
+    title: `Projects | ${site.name}`,
+    url: "/projects",
+    images: site.ogImage,
+  },
 };
 
 export default function Project() {

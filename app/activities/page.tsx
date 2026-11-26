@@ -10,6 +10,11 @@ import { Slide } from "../animation/Slide";
 export const metadata: Metadata = {
   title: `Activities | ${site.name}`,
   description: "Extracurricular activities, clubs and volunteering",
+  openGraph: {
+    title: `Activities | ${site.name}`,
+    url: "/activities",
+    images: site.ogImage,
+  },
 };
 
 export default function Activities() {
