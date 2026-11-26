@@ -6,6 +6,7 @@ import { formatDate } from "../app/utils/date.ts";
 import { projects } from "../app/data/projects.ts";
 import { jobs } from "../app/data/jobs.ts";
 import { activities } from "../app/data/activities.ts";
+import { certifications } from "../app/data/certifications.ts";
 
 const parses = (d: string) => !Number.isNaN(Date.parse(d));
 
@@ -43,4 +44,15 @@ test("every activity date parses", () => {
   for (const a of activities)
     for (const d of [a.startDate, a.endDate])
       if (d) assert.ok(parses(d), `${a.name}: bad date ${d}`);
+});
+
+test("every certification date parses", () => {
+  for (const c of certifications)
+    for (const d of [c.issueDate, c.expiryDate])
+      if (d) assert.ok(parses(d), `${c.name}: bad date ${d}`);
+});
+
+test("credential URLs are absolute https", () => {
+  for (const c of certifications)
+    if (c.credentialUrl) assert.match(c.credentialUrl, /^https:\/\//, c.name);
 });

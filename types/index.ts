@@ -31,6 +31,16 @@ export type ProjectType = {
   description: string[];
 };
 
+export type CertificationType = {
+  name: string;
+  issuer: string;
+  issuerLogo?: string;
+  issueDate: string;
+  expiryDate?: string;
+  credentialId?: string;
+  credentialUrl?: string;
+};
+
 export type UsageSection = {
   title: string;
   items: { name: string; url: string; note?: string }[];
