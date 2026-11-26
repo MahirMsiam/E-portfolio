@@ -1,15 +1,10 @@
-import { PortableText } from "@portabletext/react";
-import { profileQuery } from "@/lib/sanity.query";
-import type { ProfileType } from "@/types";
-import { CustomPortableTextFavicon } from "../shared/CustomPortableTextFavicon";
-import { sanityFetch } from "@/lib/sanity.client";
+import Link from "next/link";
+import { usage } from "../../data/usage";
+import Favicon from "../../utils/favicon";
+import RefLink from "../shared/RefLink";
 
-export default async function Usage() {
-  const profile: ProfileType = await sanityFetch({
-    query: profileQuery,
-    tags: ["profile"],
-  });
-
+// Markup mirrors the old CustomPortableTextFavicon.
+export default function Usage() {
   return (
     <section className="max-w-2xl">
       <div className="mb-8">
@@ -19,10 +14,29 @@ export default async function Usage() {
           to.
         </p>
       </div>
-      <PortableText
-        value={profile?.usage}
-        components={CustomPortableTextFavicon}
-      />
+      {usage.map((section) => (
+        <div key={section.title}>
+          <h3 className="font-incognito before:content-['#'] before:hidden hover:before:inline before:absolute before:-left-5 before:text-2xl before:top-1/2 before:-translate-y-1/2 before:opacity-80 dark:before:text-zinc-500 before:text-zinc-400 relative inline-block font-semibold tracking-tight text-2xl mt-6 mb-2">
+            <Link href={`#${section.title.toLowerCase().replaceAll(" ", "-")}`}>
+              {section.title}
+            </Link>
+          </h3>
+          <ul className="list-none mt-2 ml-2 dark:text-zinc-400 text-zinc-600">
+            {section.items.map((item) => (
+              <li key={item.name} className="mb-4 ">
+                <RefLink
+                  href={item.url}
+                  className="font-medium inline-flex items-center justify-start gap-x-1 dark:text-blue-400 text-blue-500 underline"
+                >
+                  <Favicon domain={item.url} alt={item.url} />
+                  {item.name}
+                </RefLink>
+                {item.note && <> - {item.note}</>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }

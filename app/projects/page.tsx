@@ -1,32 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import { projectsQuery } from "@/lib/sanity.query";
-import type { ProjectType } from "@/types";
+import { projects } from "../data/projects";
 import EmptyState from "../components/shared/EmptyState";
 import { Slide } from "../animation/Slide";
-import { sanityFetch } from "@/lib/sanity.client";
 import PageHeading from "../components/shared/PageHeading";
 
 export const metadata: Metadata = {
-  title: "Project | Victor Eke",
-  metadataBase: new URL("https://victoreke.com/projects"),
-  description: "Explore projects built by Victor Eke",
-  openGraph: {
-    title: "Projects | Victor Eke",
-    url: "https://victoreke.com/projects",
-    description: "Explore projects built by Victor Eke",
-    images:
-      "https://res.cloudinary.com/victoreke/image/upload/v1692636087/victoreke/projects.png",
-  },
+  title: "Projects | Your Name",
+  description: "Explore projects built by Your Name",
 };
 
-export default async function Project() {
-  const projects: ProjectType[] = await sanityFetch({
-    query: projectsQuery,
-    tags: ["project"],
-  });
-
+export default function Project() {
   return (
     <main className="max-w-7xl mx-auto md:px-16 px-6">
       <PageHeading
@@ -40,7 +25,7 @@ export default async function Project() {
             {projects.map((project) => (
               <Link
                 href={`/projects/${project.slug}`}
-                key={project._id}
+                key={project.slug}
                 className="flex items-center gap-x-4 dark:bg-primary-bg bg-zinc-50 border border-transparent dark:hover:border-zinc-700 hover:border-zinc-200 p-4 rounded-lg"
               >
                 {project.logo ? (

@@ -1,0 +1,39 @@
+process.env.TZ = "America/Los_Angeles"; // a timezone west of UTC catches off-by-one dates
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sortNewest, formatMonthYear } from "../app/utils/content.ts";
+import { formatDate } from "../app/utils/date.ts";
+import { projects } from "../app/data/projects.ts";
+import { jobs } from "../app/data/jobs.ts";
+
+const parses = (d: string) => !Number.isNaN(Date.parse(d));
+
+test("formatDate does not shift the day west of UTC", () => {
+  assert.equal(formatDate("2024-09-01"), "Sep 1, 2024");
+});
+
+test("formatMonthYear handles YYYY-MM and YYYY-MM-DD", () => {
+  assert.equal(formatMonthYear("2024-09"), "Sep 2024");
+  assert.equal(formatMonthYear("2024-09-01"), "Sep 2024");
+});
+
+test("sortNewest sorts descending without mutating", () => {
+  const input = [{ d: "2022-01" }, { d: "2024-05" }, { d: "2023-03" }];
+  assert.deepEqual(
+    sortNewest(input, (x) => x.d).map((x) => x.d),
+    ["2024-05", "2023-03", "2022-01"]
+  );
+  assert.equal(input[0].d, "2022-01");
+});
+
+test("project slugs are unique and url-safe", () => {
+  const slugs = projects.map((p) => p.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const s of slugs) assert.match(s, /^[a-z0-9-]+$/);
+});
+
+test("every job date parses", () => {
+  for (const j of jobs)
+    for (const d of [j.startDate, j.endDate])
+      if (d) assert.ok(parses(d), `${j.name}: bad date ${d}`);
+});

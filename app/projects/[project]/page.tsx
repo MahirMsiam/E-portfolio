@@ -1,13 +1,10 @@
 import Image from "next/image";
 import { Metadata } from "next";
-import { singleProjectQuery } from "@/lib/sanity.query";
-import type { ProjectType } from "@/types";
-import { PortableText } from "@portabletext/react";
-import { CustomPortableText } from "@/app/components/shared/CustomPortableText";
-import { Slide } from "../../animation/Slide";
-import { urlFor } from "@/lib/sanity.image";
-import { sanityFetch } from "@/lib/sanity.client";
+import { notFound } from "next/navigation";
 import { BiLinkExternal, BiLogoGithub } from "react-icons/bi";
+import { projects } from "../../data/projects";
+import Paragraphs from "../../components/shared/Paragraphs";
+import { Slide } from "../../animation/Slide";
 
 type Props = {
   params: {
@@ -15,40 +12,33 @@ type Props = {
   };
 };
 
-const fallbackImage: string =
-  "https://res.cloudinary.com/victoreke/image/upload/v1692636087/victoreke/projects.png";
+export const dynamicParams = false;
 
-// Dynamic metadata for SEO
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const slug = params.project;
-  const project: ProjectType = await sanityFetch({
-    query: singleProjectQuery,
-    tags: ["project"],
-    qParams: { slug },
-  });
+export function generateStaticParams() {
+  return projects.map((p) => ({ project: p.slug }));
+}
 
+const fallbackImage = "/images/placeholder.png";
+
+const findProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+export function generateMetadata({ params }: Props): Metadata {
+  const project = findProject(params.project);
+  if (!project) return {};
   return {
     title: `${project.name} | Project`,
-    metadataBase: new URL(`https://victoreke.com/projects/${project.slug}`),
     description: project.tagline,
     openGraph: {
-      images: project.coverImage
-        ? urlFor(project.coverImage.image).width(1200).height(630).url()
-        : fallbackImage,
-      url: `https://victoreke.com/projects/${project.slug}`,
+      images: project.coverImage?.image ?? fallbackImage,
       title: project.name,
       description: project.tagline,
     },
   };
 }
 
-export default async function Project({ params }: Props) {
-  const slug = params.project;
-  const project: ProjectType = await sanityFetch({
-    query: singleProjectQuery,
-    tags: ["project"],
-    qParams: { slug },
-  });
+export default function Project({ params }: Props) {
+  const project = findProject(params.project);
+  if (!project) notFound();
 
   return (
     <main className="max-w-6xl mx-auto lg:px-16 px-8">
@@ -97,16 +87,11 @@ export default async function Project({ params }: Props) {
               src={project.coverImage?.image ?? fallbackImage}
               alt={project.coverImage?.alt ?? project.name}
               quality={100}
-              placeholder={project.coverImage?.lqip ? `blur` : "empty"}
-              blurDataURL={project.coverImage?.lqip || ""}
             />
           </div>
 
           <div className="mt-8 dark:text-zinc-400 text-zinc-600 leading-relaxed">
-            <PortableText
-              value={project.description}
-              components={CustomPortableText}
-            />
+            <Paragraphs items={project.description} />
           </div>
         </div>
       </Slide>
