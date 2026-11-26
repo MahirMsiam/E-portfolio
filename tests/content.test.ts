@@ -5,6 +5,7 @@ import { sortNewest, formatMonthYear } from "../app/utils/content.ts";
 import { formatDate } from "../app/utils/date.ts";
 import { projects } from "../app/data/projects.ts";
 import { jobs } from "../app/data/jobs.ts";
+import { activities } from "../app/data/activities.ts";
 
 const parses = (d: string) => !Number.isNaN(Date.parse(d));
 
@@ -36,4 +37,10 @@ test("every job date parses", () => {
   for (const j of jobs)
     for (const d of [j.startDate, j.endDate])
       if (d) assert.ok(parses(d), `${j.name}: bad date ${d}`);
+});
+
+test("every activity date parses", () => {
+  for (const a of activities)
+    for (const d of [a.startDate, a.endDate])
+      if (d) assert.ok(parses(d), `${a.name}: bad date ${d}`);
 });
