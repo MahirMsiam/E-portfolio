@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Metadata } from "next";
 import { HiBadgeCheck } from "react-icons/hi";
 import { certifications } from "../data/certifications";
+import { site } from "../data/site";
 import { formatMonthYear, sortNewest } from "../utils/content";
 import PageHeading from "../components/shared/PageHeading";
 import EmptyState from "../components/shared/EmptyState";
@@ -9,8 +10,8 @@ import RefLink from "../components/shared/RefLink";
 import { Slide } from "../animation/Slide";
 
 export const metadata: Metadata = {
-  title: "Certifications | Your Name",
-  description: "Certifications and credentials earned by Your Name",
+  title: `Certifications | ${site.name}`,
+  description: `Certifications and credentials earned by ${site.name}`,
 };
 
 // Same card classes as the Projects grid.

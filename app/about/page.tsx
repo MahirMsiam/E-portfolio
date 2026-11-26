@@ -2,13 +2,14 @@ import Image from "next/image";
 import { Metadata } from "next";
 import { BiEnvelope, BiLinkExternal, BiSolidDownload } from "react-icons/bi";
 import { profile } from "../data/profile";
+import { site } from "../data/site";
 import Paragraphs from "../components/shared/Paragraphs";
 import Usage from "../components/pages/Usage";
 import { Slide } from "../animation/Slide";
 import RefLink from "../components/shared/RefLink";
 
 export const metadata: Metadata = {
-  title: "About | Your Name",
+  title: `About | ${site.name}`,
   description: "Learn more about my skills, experience and technical background",
 };
 

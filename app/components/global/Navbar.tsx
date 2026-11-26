@@ -14,6 +14,14 @@ export default function Navbar() {
       title: "Projects",
       href: "/projects",
     },
+    {
+      title: "Certifications",
+      href: "/certifications",
+    },
+    {
+      title: "Activities",
+      href: "/activities",
+    },
   ];
 
   return (

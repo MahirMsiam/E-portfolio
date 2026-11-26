@@ -4,9 +4,11 @@ import Image from "next/image";
 import { useState } from "react";
 import { RxHamburgerMenu } from "react-icons/rx";
 import {
+  HiBadgeCheck,
   HiBeaker,
   HiOutlineX,
   HiUser,
+  HiUserGroup,
 } from "react-icons/hi";
 import Logo from "../../../public/logo.png";
 
@@ -22,6 +24,16 @@ export default function MobileMenu() {
       title: "Projects",
       href: "/projects",
       icon: HiBeaker,
+    },
+    {
+      title: "Certifications",
+      href: "/certifications",
+      icon: HiBadgeCheck,
+    },
+    {
+      title: "Activities",
+      href: "/activities",
+      icon: HiUserGroup,
     },
   ];
 

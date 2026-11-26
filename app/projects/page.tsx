@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import { projects } from "../data/projects";
+import { site } from "../data/site";
 import EmptyState from "../components/shared/EmptyState";
 import { Slide } from "../animation/Slide";
 import PageHeading from "../components/shared/PageHeading";
 
 export const metadata: Metadata = {
-  title: "Projects | Your Name",
-  description: "Explore projects built by Your Name",
+  title: `Projects | ${site.name}`,
+  description: `Explore projects built by ${site.name}`,
 };
 
 export default function Project() {

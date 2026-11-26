@@ -1,13 +1,14 @@
 import { Metadata } from "next";
 import { HiUserGroup } from "react-icons/hi";
 import { activities } from "../data/activities";
+import { site } from "../data/site";
 import PageHeading from "../components/shared/PageHeading";
 import Timeline from "../components/shared/Timeline";
 import EmptyState from "../components/shared/EmptyState";
 import { Slide } from "../animation/Slide";
 
 export const metadata: Metadata = {
-  title: "Activities | Your Name",
+  title: `Activities | ${site.name}`,
   description: "Extracurricular activities, clubs and volunteering",
 };
 

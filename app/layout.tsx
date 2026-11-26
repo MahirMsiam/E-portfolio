@@ -7,6 +7,7 @@ import { gitlabmono } from "./assets/font/font";
 import Navbar from "./components/global/Navbar";
 import Footer from "./components/global/Footer";
 import { Providers } from "./providers";
+import { site } from "./data/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,35 +15,25 @@ const inter = Inter({
   variable: "--inter",
 });
 
-const options = {
-  title: "Victor Eke | Software Developer",
-  description:
-    "Victor Eke is a Software Developer and Technical Writer who is passionate about building solutions and contributing to open source communities",
-  url: "https://victoreke.com",
-  ogImage:
-    "https://res.cloudinary.com/victoreke/image/upload/v1692635746/victoreke/og.png",
-};
+const title = `${site.name} | Portfolio`;
 
+// No root-level canonical: child pages would inherit it and all point at the home page.
 export const metadata: Metadata = {
-  title: options.title,
-  metadataBase: new URL(options.url),
-  description: options.description,
+  title,
+  metadataBase: new URL(site.url),
+  description: site.description,
   openGraph: {
-    title: options.title,
-    url: options.url,
-    siteName: "victoreke.com",
+    title,
+    url: site.url,
+    siteName: site.name,
     locale: "en-US",
     type: "website",
-    description: options.description,
-    images: options.ogImage,
-  },
-  alternates: {
-    canonical: options.url,
-  },
-  other: {
-    "google-site-verification": "IzcWMgn5Qjf-LCtA337KTGjivsf9bmod_1pZ-jxYQh8",
+    description: site.description,
+    images: site.ogImage,
   },
 };
+
+const umamiId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
 export default function RootLayout({
   children,
@@ -60,11 +51,13 @@ export default function RootLayout({
           <Footer />
         </Providers>
       </body>
-      <Script
-        defer
-        src="https://cloud.umami.is/script.js"
-        data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
-      />
+      {umamiId && (
+        <Script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id={umamiId}
+        />
+      )}
     </html>
   );
 }
