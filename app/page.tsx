@@ -1,5 +1,5 @@
 import { profile } from "./data/profile";
-import HeroSvg from "./assets/icons/HeroSvg";
+import HeroShape from "./components/shared/HeroShape";
 import Job from "./components/pages/Job";
 import Social from "./components/shared/Social";
 import { Slide } from "./animation/Slide";
@@ -23,7 +23,7 @@ export default function Home() {
           </Slide>
         </div>
         <Slide delay={0.14}>
-          <HeroSvg />
+          <HeroShape />
         </Slide>
       </section>
       <ContributionGraph />
