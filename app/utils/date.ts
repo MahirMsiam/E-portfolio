@@ -1,4 +1,5 @@
 export function formatDate(date: string) {
+  if (date.length === 4) return date; // year only: don't invent a month
   return new Date(date).toLocaleDateString("en-US", {
     month: "short",
     day: date.length > 7 ? "numeric" : undefined, // "YYYY-MM" has no day to show

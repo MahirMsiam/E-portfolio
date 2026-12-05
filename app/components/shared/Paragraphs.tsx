@@ -3,7 +3,7 @@ export default function Paragraphs({ items }: { items: string[] }) {
   return (
     <>
       {items.map((text, i) => (
-        <p key={i} className="mt-2 mb-6">
+        <p key={`${i}-${text.slice(0, 16)}`} className="mt-2 mb-6">
           {text}
         </p>
       ))}

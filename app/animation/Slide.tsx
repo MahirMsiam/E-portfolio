@@ -1,8 +1,13 @@
 "use client";
-import { motion, useInView, useAnimation, AnimationProps } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useAnimation,
+  useReducedMotion,
+} from "framer-motion";
 import { useRef, useEffect, RefObject } from "react";
 
-interface SlideProps extends AnimationProps {
+interface SlideProps {
   children: React.ReactNode;
   delay?: number;
   className?: string;
@@ -12,12 +17,17 @@ export const Slide = ({ children, className, delay }: SlideProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const isInview = useInView(ref as RefObject<Element>, { once: true });
   const controls = useAnimation();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (isInview) {
       controls.start("stop");
     }
   }, [controls, isInview]);
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
@@ -29,8 +39,7 @@ export const Slide = ({ children, className, delay }: SlideProps) => {
       transition={{
         ease: "easeInOut",
         duration: 0.3,
-        delay: delay,
-        stiffness: 0.5,
+        delay,
       }}
       animate={controls}
       initial="start"

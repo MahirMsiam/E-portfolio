@@ -9,12 +9,18 @@ import EmptyState from "../components/shared/EmptyState";
 import RefLink from "../components/shared/RefLink";
 import { Slide } from "../animation/Slide";
 
+const description = `Certifications and credentials earned by ${site.name}`;
+
 export const metadata: Metadata = {
-  title: `Certifications | ${site.name}`,
-  description: `Certifications and credentials earned by ${site.name}`,
+  title: "Certifications",
+  description,
   openGraph: {
     title: `Certifications | ${site.name}`,
+    description,
     url: "/certifications",
+    siteName: site.name,
+    locale: "en-US",
+    type: "website",
     images: site.ogImage,
   },
 };
@@ -34,7 +40,7 @@ export default function Certifications() {
       <Slide delay={0.1}>
         {certifications.length > 0 ? (
           <section className="grid xl:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5 mb-12">
-            {sortNewest(certifications, (c) => c.issueDate).map((cert) => {
+            {sortNewest(certifications, (c) => c.issueDate ?? "").map((cert) => {
               const body = (
                 <>
                   {cert.issuerLogo ? (
@@ -43,7 +49,7 @@ export default function Certifications() {
                       width={60}
                       height={60}
                       alt={cert.issuer}
-                      className="dark:bg-zinc-800 bg-zinc-100 rounded-md p-2"
+                      className="dark:bg-zinc-800 bg-zinc-100 rounded-md p-2 object-contain"
                     />
                   ) : (
                     <div className="dark:bg-primary-bg bg-zinc-50 border border-transparent dark:hover:border-zinc-700 hover:border-zinc-200 p-2 rounded-lg text-3xl text-zinc-500">
@@ -53,14 +59,20 @@ export default function Certifications() {
                   <div>
                     <h2 className="text-lg tracking-wide mb-1">{cert.name}</h2>
                     <div className="text-sm dark:text-zinc-400 text-zinc-600">
-                      {cert.issuer} · {formatMonthYear(cert.issueDate)}
+                      {cert.issuer}
+                      {cert.issueDate && ` · ${formatMonthYear(cert.issueDate)}`}
                       {cert.expiryDate &&
                         ` – Expires ${formatMonthYear(cert.expiryDate)}`}
                     </div>
+                    {cert.credentialId && (
+                      <p className="text-xs dark:text-zinc-500 text-zinc-500 mt-1">
+                        ID: {cert.credentialId}
+                      </p>
+                    )}
                   </div>
                 </>
               );
-              const key = `${cert.name}-${cert.issueDate}`;
+              const key = `${cert.name}-${cert.issuer}`;
               return cert.credentialUrl ? (
                 <RefLink key={key} href={cert.credentialUrl} className={cardClass}>
                   {body}

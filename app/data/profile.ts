@@ -1,18 +1,19 @@
 import type { ProfileType } from "@/types";
 
 export const profile: ProfileType = {
-  fullName: "Your Name",
-  headline: "Software developer, student & lifelong learner",
+  fullName: "Mahir Mahmud Siam",
+  headline: "Computer Science & Engineering | Software • AI • Leadership",
   shortBio:
-    "I'm Your Name, a software developer who enjoys building things for the web. Replace this short bio in app/data/profile.ts.",
-  location: "Your City",
-  email: "you@example.com",
+    "Computer Science and Engineering student at American International University–Bangladesh with experience in software development, AI-enabled applications, project management, product analysis and organizational leadership.",
+  location: "Dhaka, Bangladesh",
+  email: "mahirmahmudsiam@gmail.com",
   resumeURL: "/resume.pdf",
   // Optional: an online résumé page. When empty, "View Résumé" opens the PDF.
   resumeViewURL: undefined,
-  profileImage: { image: "/images/placeholder.png", alt: "Your Name" },
+  profileImage: { image: "/images/placeholder.png", alt: "Mahir Mahmud Siam" },
   fullBio: [
-    "Replace this paragraph with the first part of your bio. Each string in fullBio becomes one paragraph on the About page.",
-    "A second paragraph: what you're working on, what you're studying, and what you'd like to do next.",
+    "I'm a Computer Science and Engineering student at American International University–Bangladesh (AIUB) (2023 – Present, expected graduation 2027), with a CGPA of 3.41/4.00 and 121 credits completed.",
+    "I have experience in software development, AI-enabled applications, project management, product analysis, and organizational leadership. I enjoy building practical software systems—from RAG and text-to-SQL pipelines to full-stack web and mobile apps—and using automation to improve workflows.",
+    "Previously, I completed my Higher Secondary Certificate (Science) at Dhaka Imperial College (GPA 4.92/5.00) and Secondary School Certificate (Science) at Rajdhani Ideal School and College (GPA 4.62/5.00). I am fluent in English and Bengali.",
   ],
 };

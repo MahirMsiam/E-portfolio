@@ -19,7 +19,6 @@ All content lives in `app/data/`:
 | `site.ts` | Site name, URL, description, OG image |
 | `profile.ts` | Headline, bios, location, email, photo, résumé |
 | `social.ts` | Social links on the home page |
-| `jobs.ts` | Work experience |
 | `projects.ts` | Projects (`slug` becomes `/projects/<slug>`) |
 | `certifications.ts` | Certifications |
 | `activities.ts` | Extracurricular activities |

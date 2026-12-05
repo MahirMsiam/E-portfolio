@@ -25,7 +25,6 @@ export default function ContributionGraph() {
     setServerTheme(scheme);
   }, [scheme]);
 
-  const today = new Date().getFullYear();
   const username = process.env.NEXT_PUBLIC_GITHUB_USERNAME;
   const joinYear = Number(process.env.NEXT_PUBLIC_GITHUB_JOIN_YEAR);
   const years = getGitHubYears(joinYear);
@@ -56,7 +55,7 @@ export default function ContributionGraph() {
           <YearButton
             key={year}
             year={year}
-            currentYear={calendarYear ?? today}
+            currentYear={calendarYear}
             onClick={() =>
               setCalendarYear(year === calendarYear ? undefined : year)
             }

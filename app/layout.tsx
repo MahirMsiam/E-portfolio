@@ -19,7 +19,10 @@ const title = `${site.name} | Portfolio`;
 
 // No root-level canonical: child pages would inherit it and all point at the home page.
 export const metadata: Metadata = {
-  title,
+  title: {
+    default: title,
+    template: `%s | ${site.name}`,
+  },
   metadataBase: new URL(site.url),
   description: site.description,
   openGraph: {
@@ -43,21 +46,21 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${incognito.variable} ${inter.className} ${gitlabmono.variable} dark:bg-zinc-900 bg-white dark:text-white text-zinc-700`}
+        className={`${incognito.variable} ${inter.className} ${inter.variable} ${gitlabmono.variable} dark:bg-zinc-900 bg-white dark:text-white text-zinc-700`}
       >
         <Providers>
           <Navbar />
           {children}
           <Footer />
         </Providers>
+        {umamiId && (
+          <Script
+            defer
+            src="https://cloud.umami.is/script.js"
+            data-website-id={umamiId}
+          />
+        )}
       </body>
-      {umamiId && (
-        <Script
-          defer
-          src="https://cloud.umami.is/script.js"
-          data-website-id={umamiId}
-        />
-      )}
     </html>
   );
 }

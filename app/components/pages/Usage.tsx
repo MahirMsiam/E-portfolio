@@ -14,13 +14,18 @@ export default function Usage() {
           to.
         </p>
       </div>
-      {usage.map((section) => (
-        <div key={section.title}>
-          <h3 className="font-incognito before:content-['#'] before:hidden hover:before:inline before:absolute before:-left-5 before:text-2xl before:top-1/2 before:-translate-y-1/2 before:opacity-80 dark:before:text-zinc-500 before:text-zinc-400 relative inline-block font-semibold tracking-tight text-2xl mt-6 mb-2">
-            <Link href={`#${section.title.toLowerCase().replaceAll(" ", "-")}`}>
-              {section.title}
-            </Link>
-          </h3>
+      {usage.map((section) => {
+        const sectionId = section.title.toLowerCase().replaceAll(" ", "-");
+        return (
+          <div key={section.title}>
+            <h3
+              id={sectionId}
+              className="font-incognito before:content-['#'] before:hidden hover:before:inline before:absolute before:-left-5 before:text-2xl before:top-1/2 before:-translate-y-1/2 before:opacity-80 dark:before:text-zinc-500 before:text-zinc-400 relative inline-block font-semibold tracking-tight text-2xl mt-6 mb-2"
+            >
+              <Link href={`#${sectionId}`}>
+                {section.title}
+              </Link>
+            </h3>
           <ul className="list-none mt-2 ml-2 dark:text-zinc-400 text-zinc-600">
             {section.items.map((item) => (
               <li key={item.name} className="mb-4 ">
@@ -35,8 +40,9 @@ export default function Usage() {
               </li>
             ))}
           </ul>
-        </div>
-      ))}
+          </div>
+        );
+      })}
     </section>
   );
 }

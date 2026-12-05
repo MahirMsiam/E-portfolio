@@ -4,7 +4,7 @@ import { formatDate } from "../../utils/date";
 import { sortNewest } from "../../utils/content";
 import RefLink from "./RefLink";
 
-// Work Experience timeline markup, shared by Home (jobs) and Activities.
+// Timeline markup used by Activities.
 export default function Timeline({
   items,
   fallbackIcon,
@@ -38,7 +38,11 @@ export default function Timeline({
             className="flex items-start lg:gap-x-6 gap-x-4 max-w-2xl relative before:absolute before:bottom-0 before:top-[5rem] before:left-9 before:w-[1px] before:h-[calc(100%-70px)] dark:before:bg-zinc-800 before:bg-zinc-200"
           >
             {item.url ? (
-              <RefLink href={item.url} className={logoBoxClass}>
+              <RefLink
+                href={item.url}
+                className={logoBoxClass}
+                aria-label={`${item.name} website`}
+              >
                 {logo}
               </RefLink>
             ) : (
@@ -47,7 +51,10 @@ export default function Timeline({
             <div className="flex flex-col items-start">
               <h3 className="text-xl font-semibold">{item.name}</h3>
               <p>{item.role}</p>
-              <time className="text-sm text-zinc-500 mt-2 tracking-widest uppercase">
+              <time
+                dateTime={item.startDate}
+                className="text-sm text-zinc-500 mt-2 tracking-widest uppercase"
+              >
                 {formatDate(item.startDate)} -{" "}
                 {item.endDate ? (
                   formatDate(item.endDate)

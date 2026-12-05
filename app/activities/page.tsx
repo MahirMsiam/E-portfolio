@@ -2,17 +2,24 @@ import { Metadata } from "next";
 import { HiUserGroup } from "react-icons/hi";
 import { activities } from "../data/activities";
 import { site } from "../data/site";
+import { sortNewest } from "../utils/content";
 import PageHeading from "../components/shared/PageHeading";
 import Timeline from "../components/shared/Timeline";
 import EmptyState from "../components/shared/EmptyState";
 import { Slide } from "../animation/Slide";
 
+const description = "Extracurricular activities, clubs and volunteering";
+
 export const metadata: Metadata = {
-  title: `Activities | ${site.name}`,
-  description: "Extracurricular activities, clubs and volunteering",
+  title: "Activities",
+  description,
   openGraph: {
     title: `Activities | ${site.name}`,
+    description,
     url: "/activities",
+    siteName: site.name,
+    locale: "en-US",
+    type: "website",
     images: site.ogImage,
   },
 };
@@ -27,7 +34,10 @@ export default function Activities() {
 
       <Slide delay={0.1}>
         {activities.length > 0 ? (
-          <Timeline items={activities} fallbackIcon={<HiUserGroup />} />
+          <Timeline
+            items={sortNewest(activities, (a) => a.startDate)}
+            fallbackIcon={<HiUserGroup />}
+          />
         ) : (
           <EmptyState value="Activities" />
         )}

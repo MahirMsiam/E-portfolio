@@ -21,15 +21,14 @@ export default function EmptyState({ value, title, icon, message }: stateType) {
           />
         )}
       </div>
-      <h3 className="   font-bold tracking-tight text-xl mb-3">
-        {title ?? `No ${value} Found`}
+      <h3 className="font-bold tracking-tight text-xl mb-3">
+        {title ?? (value ? `No ${value} Found` : "Nothing Found")}
       </h3>
-      <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6 ml-4 max-w-sm">
+      <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6 max-w-sm">
         {message ??
-          `There are no ${
-            value && value.toLowerCase()
-          } available at this time. Check back
-        again.`}
+          (value
+            ? `There are no ${value.toLowerCase()} available at this time. Check back again.`
+            : "There is nothing available at this time. Check back again.")}
       </p>
     </div>
   );

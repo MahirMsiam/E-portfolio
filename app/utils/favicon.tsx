@@ -5,27 +5,24 @@ type faviconType = {
   alt: string;
 };
 
-export default function Favicon({ domain }: faviconType) {
+export default function Favicon({ domain, alt }: faviconType) {
   function extractDomain(url: string) {
-    const match = url.match(
-      /^(?:https?:\/\/)?(?:[^@\n]+@)?(?:www\.)?([^:/.\n]+\.[a-z]{2,})(?:\/|$)/i
-    );
-    if (match) {
-      const fullDomain = match[1];
-      const parts = fullDomain.split(".");
-      if (parts.length >= 2) {
-        return parts[0];
-      }
+    try {
+      const normalized = url.startsWith("http") ? url : `https://${url}`;
+      const hostname = new URL(normalized).hostname.replace(/^www\./i, "");
+      return hostname || undefined;
+    } catch {
+      return undefined;
     }
   }
 
   return (
     <Image
       className="mr-2"
-      src={`http://www.google.com/s2/favicons?domain=${domain}`}
+      src={`https://www.google.com/s2/favicons?domain=${domain}`}
       width={17}
       height={17}
-      alt={extractDomain(domain) || ""}
+      alt={alt || extractDomain(domain) || ""}
     />
   );
 }

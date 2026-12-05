@@ -8,12 +8,19 @@ import Usage from "../components/pages/Usage";
 import { Slide } from "../animation/Slide";
 import RefLink from "../components/shared/RefLink";
 
+const description =
+  "Learn more about my skills, experience and technical background";
+
 export const metadata: Metadata = {
-  title: `About | ${site.name}`,
-  description: "Learn more about my skills, experience and technical background",
+  title: "About",
+  description,
   openGraph: {
     title: `About | ${site.name}`,
+    description,
     url: "/about",
+    siteName: site.name,
+    locale: "en-US",
+    type: "website",
     images: site.ogImage,
   },
 };
@@ -40,11 +47,12 @@ export default function About() {
             <Slide delay={0.1}>
               <div className="sticky top-10">
                 <Image
-                  className="rounded-2xl mb-4 object-cover max-h-96 min-h-96 bg-top"
+                  className="rounded-2xl mb-4 object-cover max-h-96 min-h-96 object-top"
                   src={profile.profileImage.image}
                   width={400}
                   height={400}
                   quality={100}
+                  sizes="(max-width: 1024px) 100vw, 400px"
                   alt={profile.profileImage.alt}
                   priority
                 />
@@ -55,18 +63,20 @@ export default function About() {
                       href={profile.resumeViewURL ?? profile.resumeURL}
                       className="flex items-center justify-center text-center gap-x-2 basis-[90%] dark:bg-primary-bg bg-zinc-100 border border-transparent dark:hover:border-zinc-700 hover:border-zinc-200 rounded-md py-2 text-lg font-incognito font-semibold"
                     >
-                      View Résumé <BiLinkExternal className="text-base" />
+                      View Résumé{" "}
+                      <BiLinkExternal
+                        className="text-base"
+                        aria-hidden="true"
+                      />
                     </RefLink>
                     <a
                       href={profile.resumeURL}
                       download={`${profile.fullName}-resume.pdf`}
                       className="flex items-center justify-center text-center dark:text-primary-color text-secondary-color hover:underline basis-[10%] dark:bg-primary-bg bg-zinc-100 border border-transparent dark:hover:border-zinc-700 hover:border-zinc-200 rounded-md py-3 text-lg"
                       title="Download Resume"
+                      aria-label="Download Resume"
                     >
-                      <BiSolidDownload
-                        className="text-lg"
-                        aria-label="Download Resume"
-                      />
+                      <BiSolidDownload className="text-lg" aria-hidden="true" />
                     </a>
                   </div>
 
@@ -74,7 +84,7 @@ export default function About() {
                     href={`mailto:${profile.email}`}
                     className="flex items-center gap-x-2 hover:text-primary-color"
                   >
-                    <BiEnvelope className="text-lg" />
+                    <BiEnvelope className="text-lg" aria-hidden="true" />
                     {profile.email}
                   </a>
                 </div>

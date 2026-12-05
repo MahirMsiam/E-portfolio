@@ -1,6 +1,6 @@
 /*
-  This function generates an array of years from the iniital year a user joins GitHub to the current year.
-  if joinYear = 2020, result = [2020, 2021, 2022, 2023, 2024] 
+  This function generates an array of years from the current year back to the initial year a user joined GitHub.
+  If joinYear = 2020 and currentYear = 2024, result = [2024, 2023, 2022, 2021, 2020].
 */
 
 export function getGitHubYears(joinYear: number | undefined): number[] {

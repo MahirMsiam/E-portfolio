@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BiLinkExternal, BiLogoGithub } from "react-icons/bi";
 import { projects } from "../../data/projects";
+import { site } from "../../data/site";
 import Paragraphs from "../../components/shared/Paragraphs";
 import { Slide } from "../../animation/Slide";
 
@@ -26,13 +27,16 @@ export function generateMetadata({ params }: Props): Metadata {
   const project = findProject(params.project);
   if (!project) return {};
   return {
-    title: `${project.name} | Project`,
+    title: project.name,
     description: project.tagline,
     openGraph: {
-      images: project.coverImage?.image ?? fallbackImage,
-      title: project.name,
+      images: site.ogImage,
+      title: `${project.name} | ${site.name}`,
       description: project.tagline,
       url: `/projects/${project.slug}`,
+      siteName: site.name,
+      locale: "en-US",
+      type: "website",
     },
   };
 }
@@ -51,40 +55,53 @@ export default function Project({ params }: Props) {
             </h1>
 
             <div className="flex items-center gap-x-2">
-              <a
-                href={project.projectUrl}
-                rel="noreferrer noopener"
-                target="_blank"
-                className={`flex items-center gap-x-2 dark:bg-primary-bg bg-secondary-bg dark:text-white text-zinc-700 border border-transparent rounded-md px-4 py-2 duration-200 ${
-                  !project.projectUrl
-                    ? "cursor-not-allowed opacity-80"
-                    : "cursor-pointer hover:dark:border-zinc-700 hover:border-zinc-200"
-                }`}
-              >
-                <BiLinkExternal aria-hidden="true" />
-                {project.projectUrl ? "Live URL" : "Coming Soon"}
-              </a>
+              {project.projectUrl ? (
+                <a
+                  href={project.projectUrl}
+                  rel="noreferrer noopener"
+                  target="_blank"
+                  className="flex items-center gap-x-2 dark:bg-primary-bg bg-secondary-bg dark:text-white text-zinc-700 border border-transparent rounded-md px-4 py-2 duration-200 cursor-pointer hover:dark:border-zinc-700 hover:border-zinc-200"
+                >
+                  <BiLinkExternal aria-hidden="true" />
+                  Live URL
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="flex items-center gap-x-2 dark:bg-primary-bg bg-secondary-bg dark:text-white text-zinc-700 border border-transparent rounded-md px-4 py-2 duration-200 cursor-not-allowed opacity-80"
+                >
+                  <BiLinkExternal aria-hidden="true" />
+                  Coming Soon
+                </span>
+              )}
 
-              <a
-                href={project.repository}
-                rel="noreferrer noopener"
-                target="_blank"
-                className={`flex items-center gap-x-2 dark:bg-primary-bg bg-secondary-bg dark:text-white text-zinc-700 border border-transparent rounded-md px-4 py-2 duration-200 ${
-                  !project.repository
-                    ? "cursor-not-allowed opacity-80"
-                    : "cursor-pointer hover:dark:border-zinc-700 hover:border-zinc-200"
-                }`}
-              >
-                <BiLogoGithub aria-hidden="true" />
-                {project.repository ? "GitHub" : "No Repo"}
-              </a>
+              {project.repository ? (
+                <a
+                  href={project.repository}
+                  rel="noreferrer noopener"
+                  target="_blank"
+                  className="flex items-center gap-x-2 dark:bg-primary-bg bg-secondary-bg dark:text-white text-zinc-700 border border-transparent rounded-md px-4 py-2 duration-200 cursor-pointer hover:dark:border-zinc-700 hover:border-zinc-200"
+                >
+                  <BiLogoGithub aria-hidden="true" />
+                  GitHub
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="flex items-center gap-x-2 dark:bg-primary-bg bg-secondary-bg dark:text-white text-zinc-700 border border-transparent rounded-md px-4 py-2 duration-200 cursor-not-allowed opacity-80"
+                >
+                  <BiLogoGithub aria-hidden="true" />
+                  No Repo
+                </span>
+              )}
             </div>
           </div>
 
-          <div className="relative w-full h-40 pt-[52.5%]">
+          <div className="relative w-full aspect-[40/21]">
             <Image
               className="rounded-xl border dark:border-zinc-800 border-zinc-100 object-cover"
               fill
+              sizes="(max-width: 768px) 100vw, 768px"
               src={project.coverImage?.image ?? fallbackImage}
               alt={project.coverImage?.alt ?? project.name}
               quality={100}

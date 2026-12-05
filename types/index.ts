@@ -35,7 +35,7 @@ export type CertificationType = {
   name: string;
   issuer: string;
   issuerLogo?: string;
-  issueDate: string;
+  issueDate?: string;
   expiryDate?: string;
   credentialId?: string;
   credentialUrl?: string;

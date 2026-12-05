@@ -1,8 +1,8 @@
 // Site-wide name and SEO metadata. Set url to your real domain before deploying.
 export const site = {
-  name: "Your Name",
+  name: "Mahir Mahmud Siam",
   url: "https://example.com",
   description:
-    "Your Name is a software developer. Replace this description in app/data/site.ts.",
+    "Mahir Mahmud Siam is a Computer Science and Engineering student building practical software systems, AI-enabled applications, and automation workflows.",
   ogImage: "/images/og.png",
 };
